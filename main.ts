@@ -19,6 +19,11 @@ function validate(line: string): void {
   if (/[\n\r\t]/.test(line)) {
     throw new Error("Entry must be a single line without tabs.");
   }
+  // Revision guard: reject control characters and doubled spaces so the
+  // submitted line stays exactly the clean single line that was reviewed.
+  if (/[\u0000-\u001f\u007f]| {2}/.test(line)) {
+    throw new Error("Entry must not contain control characters or double spaces.");
+  }
 }
 
 try {
